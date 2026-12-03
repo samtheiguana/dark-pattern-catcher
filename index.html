@@ -20,7 +20,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #090d16;
+      background-color: #050811;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       touch-action: none;
     }
@@ -142,12 +142,23 @@
       >
         <div class="w-full max-w-xl rounded-3xl bg-slate-900/95 border border-slate-800 p-5 sm:p-7 shadow-2xl text-center my-auto">
           <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-sky-500/20 border border-slate-700/80 mb-3 shadow-inner">
-            <!-- Mini Computer Mouse Icon -->
-            <svg class="w-8 h-8 text-sky-400" viewBox="0 0 36 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="6" width="28" height="38" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-              <line x1="18" y1="6" x2="18" y2="21" stroke="#38bdf8" stroke-width="2"/>
-              <line x1="4" y1="21" x2="32" y2="21" stroke="#38bdf8" stroke-width="2"/>
-              <rect x="16" y="10" width="4" height="7" rx="2" fill="#f43f5e"/>
+            <!-- Mini Galaga-Style Retro Pixel Starfighter Icon -->
+            <svg class="w-9 h-9" viewBox="0 0 15 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="0" width="1" height="14" fill="#ffffff"/>
+              <rect x="6" y="2" width="3" height="11" fill="#f8fafc"/>
+              <rect x="5" y="5" width="5" height="7" fill="#e2e8f0"/>
+              <rect x="7" y="4" width="1" height="3" fill="#38bdf8"/>
+              <rect x="4" y="6" width="1" height="6" fill="#ef4444"/>
+              <rect x="10" y="6" width="1" height="6" fill="#ef4444"/>
+              <rect x="6" y="10" width="3" height="2" fill="#ef4444"/>
+              <rect x="2" y="8" width="2" height="5" fill="#f8fafc"/>
+              <rect x="11" y="8" width="2" height="5" fill="#f8fafc"/>
+              <rect x="0" y="6" width="1" height="7" fill="#ef4444"/>
+              <rect x="14" y="6" width="1" height="7" fill="#ef4444"/>
+              <rect x="1" y="9" width="1" height="4" fill="#38bdf8"/>
+              <rect x="13" y="9" width="1" height="4" fill="#38bdf8"/>
+              <rect x="5" y="14" width="1" height="2" fill="#f59e0b"/>
+              <rect x="9" y="14" width="1" height="2" fill="#f59e0b"/>
             </svg>
           </div>
 
@@ -158,30 +169,26 @@
             Catch every dark pattern and deceptive design before it reaches the user! But make sure to let fair, transparent design pass safely through.
           </p>
 
-          <!-- Rule Cards (3 Types) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-5 text-left">
-            <div class="p-3.5 rounded-2xl bg-rose-950/50 border border-rose-500/40 flex flex-col justify-between gap-1.5">
+          <!-- Rule Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-left">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-rose-950/60 border border-rose-500/50 flex flex-col justify-between gap-1.5 shadow-lg shadow-rose-950/40">
               <div class="flex items-center gap-2">
                 <span class="text-lg">🪤</span>
-                <span class="text-xs sm:text-sm font-extrabold text-rose-200 leading-tight">Dark Patterns</span>
+                <span class="text-xs sm:text-sm font-black text-rose-200 leading-tight">Catch Dark Patterns</span>
               </div>
-              <div class="text-xs font-bold text-rose-300">+100 pts (+Streak)</div>
+              <div class="text-xs font-bold text-rose-300">
+                +100 pts (<span class="text-amber-300 font-black">+500 pts</span> for DFA/Prohibited traps + Streak)
+              </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-red-950/75 border-2 border-red-500/80 flex flex-col justify-between gap-1.5 shadow-lg shadow-red-950/60">
-              <div class="flex items-center gap-2">
-                <span class="text-lg">💥</span>
-                <span class="text-xs sm:text-sm font-black text-red-200 leading-tight">Severe / Prohibited</span>
-              </div>
-              <div class="text-xs font-black text-amber-300">★ +500 pts (+Streak)</div>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 flex flex-col justify-between gap-1.5">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-emerald-950/55 border border-emerald-500/45 flex flex-col justify-between gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="text-lg">🛡️</span>
-                <span class="text-xs sm:text-sm font-extrabold text-emerald-200 leading-tight">Let Benign UX Pass</span>
+                <span class="text-xs sm:text-sm font-black text-emerald-200 leading-tight">Let Benign UX Pass</span>
               </div>
-              <div class="text-xs font-bold text-emerald-300">Catching = -1 Life</div>
+              <div class="text-xs font-bold text-emerald-300">
+                Catching = -1 Life
+              </div>
             </div>
           </div>
 
@@ -289,7 +296,7 @@
     <!-- Bottom Footer Hint -->
     <footer class="relative z-20 py-1.5 px-3 bg-slate-900/95 border-t border-slate-800/80 text-center">
       <p class="text-xs sm:text-sm font-medium text-slate-400">
-        Drag cursor or use ← → keys • Catch <span class="text-rose-400 font-bold">RED</span> (<span class="text-amber-300 font-bold">★ Spikey = 500 pts</span>) • Dodge <span class="text-emerald-400 font-bold">GREEN</span>
+        Drag cursor or use ← → keys • Catch <span class="text-rose-400 font-bold">RED</span> • Dodge <span class="text-emerald-400 font-bold">GREEN</span>
       </p>
     </footer>
   </div>
@@ -299,7 +306,140 @@
       'use strict';
 
       // =========================================================================
-      // 1. PATTERN & BENIGN UX DATASETS WITH SEVERITY & EXPLANATIONS
+      // 1. DOM ELEMENT REFERENCES & LOCAL STORAGE
+      // =========================================================================
+      const canvasContainer = document.getElementById('canvas-container');
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+
+      const hudScore = document.getElementById('hud-score');
+      const hudStreak = document.getElementById('hud-streak');
+      const hudMultiplier = document.getElementById('hud-multiplier');
+      const hudLives = document.getElementById('hud-lives');
+      const hudPhase = document.getElementById('hud-phase');
+      const hudPhaseMobile = document.getElementById('hud-phase-mobile');
+      const phaseDot = document.getElementById('phase-dot');
+      const phaseDotMobile = document.getElementById('phase-dot-mobile');
+      const sfxToggleBtn = document.getElementById('sfx-toggle');
+
+      const phaseBanner = document.getElementById('phase-banner');
+      const phaseBannerText = document.getElementById('phase-banner-text');
+
+      const startOverlay = document.getElementById('start-overlay');
+      const startBtn = document.getElementById('start-btn');
+
+      const gameoverOverlay = document.getElementById('gameover-overlay');
+      const goScore = document.getElementById('go-score');
+      const goBest = document.getElementById('go-best');
+      const goCaught = document.getElementById('go-caught');
+      const goAccuracy = document.getElementById('go-accuracy');
+      const goTime = document.getElementById('go-time');
+      const goPhase = document.getElementById('go-phase');
+      const reportUniqueCount = document.getElementById('report-unique-count');
+      const caughtReportList = document.getElementById('caught-report-list');
+      const sharePreviewText = document.getElementById('share-preview-text');
+      const copyScoreBtn = document.getElementById('copy-score-btn');
+      const restartBtn = document.getElementById('restart-btn');
+
+      const STORAGE_KEY = 'dark_pattern_catcher_best_v1';
+      let bestScore = 0;
+      try {
+        bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
+      } catch (_) {
+        bestScore = 0;
+      }
+
+      let viewW = 800;
+      let viewH = 600;
+      let dpr = 1;
+
+      // =========================================================================
+      // 2. WEB AUDIO API RETRO SYNTHESIZER
+      // =========================================================================
+      const sfx = {
+        enabled: true,
+        ctx: null,
+
+        ensureContext() {
+          if (!this.enabled) return;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+
+        playTone(freq, endFreq, duration, type = 'sine', gainVal = 0.14, delay = 0) {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          try {
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (endFreq && endFreq !== freq) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+            }
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (_) {}
+        },
+
+        playCatchDark(streak = 0, isSevere = false) {
+          const pitchBoost = Math.min(streak * 22, 260);
+          if (isSevere) {
+            this.playTone(440 + pitchBoost, 880 + pitchBoost, 0.12, 'triangle', 0.16, 0);
+            this.playTone(660 + pitchBoost, 1320 + pitchBoost, 0.16, 'sine', 0.15, 0.07);
+          } else {
+            this.playTone(360 + pitchBoost, 640 + pitchBoost, 0.11, 'triangle', 0.13, 0);
+          }
+        },
+
+        playBenignPass() {
+          this.playTone(520, 620, 0.07, 'sine', 0.045, 0);
+        },
+
+        playDamage() {
+          this.playTone(190, 68, 0.24, 'sawtooth', 0.18, 0);
+          this.playTone(145, 52, 0.24, 'square', 0.11, 0.03);
+        },
+
+        playPhaseUp(isOverload = false) {
+          if (isOverload) {
+            this.playTone(220, 440, 0.18, 'sawtooth', 0.16, 0);
+            this.playTone(220, 440, 0.18, 'sawtooth', 0.16, 0.21);
+            this.playTone(260, 560, 0.28, 'sawtooth', 0.18, 0.42);
+          } else {
+            this.playTone(392, 523.25, 0.12, 'triangle', 0.13, 0);
+            this.playTone(523.25, 659.25, 0.16, 'triangle', 0.14, 0.1);
+          }
+        },
+
+        playGameOver() {
+          this.playTone(330, 277, 0.18, 'triangle', 0.15, 0);
+          this.playTone(277, 220, 0.2, 'triangle', 0.15, 0.16);
+          this.playTone(220, 130, 0.38, 'sawtooth', 0.15, 0.34);
+        }
+      };
+
+      // =========================================================================
+      // 3. PATTERN & BENIGN UX DATASETS WITH SEVERITY & EXPLANATIONS
       // =========================================================================
       const DARK_PATTERNS = [
         // -----------------------------------------------------------------------
@@ -616,7 +756,7 @@
         { title: 'Reversible Settings', tag: 'BENIGN UX' }
       ];
 
-      // Slower, well-paced falling speeds so players can comfortably read every card
+      // Well-paced falling speeds so players can comfortably read every card
       const PHASES = [
         {
           id: 1,
@@ -661,140 +801,10 @@
       ];
 
       // =========================================================================
-      // 2. WEB AUDIO SYNTHESIZER (Zero External Audio Files)
+      // 4. GAME STATE & PLAYER STARFIGHTER MODEL
       // =========================================================================
-      class SoundEffects {
-        constructor() {
-          this.enabled = true;
-          this.ctx = null;
-        }
+      const STAR_COLORS = ['#ffffff', '#bae6fd', '#fde68a', '#fda4af', '#93c5fd'];
 
-        ensureContext() {
-          if (!this.enabled) return null;
-          if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-              this.ctx = new AudioCtx();
-            }
-          }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
-          }
-          return this.ctx;
-        }
-
-        playTone(freq, endFreq, duration, type = 'sine', volume = 0.14, delay = 0) {
-          const ctx = this.ensureContext();
-          if (!ctx) return;
-          try {
-            const now = ctx.currentTime + delay;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, now);
-            if (endFreq !== freq) {
-              osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
-            }
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(volume, now + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + duration + 0.02);
-          } catch (_) {}
-        }
-
-        playCatchDark(streak, isSevere = false) {
-          const pitchBoost = Math.min(streak * 20, 240);
-          if (isSevere) {
-            // High-value 3-note fanfare chime for 500-point DFA / Blacklisted traps
-            this.playTone(523.25 + pitchBoost, 659.25 + pitchBoost, 0.11, 'triangle', 0.17, 0);
-            this.playTone(659.25 + pitchBoost, 783.99 + pitchBoost, 0.12, 'triangle', 0.17, 0.06);
-            this.playTone(783.99 + pitchBoost, 1046.5 + pitchBoost, 0.18, 'sine', 0.16, 0.12);
-          } else {
-            this.playTone(440 + pitchBoost, 660 + pitchBoost, 0.12, 'triangle', 0.14, 0);
-            this.playTone(660 + pitchBoost, 880 + pitchBoost, 0.14, 'sine', 0.12, 0.05);
-          }
-        }
-
-        playDamage() {
-          this.playTone(220, 95, 0.24, 'sawtooth', 0.15, 0);
-          this.playTone(165, 75, 0.26, 'square', 0.1, 0.04);
-        }
-
-        playBenignPass() {
-          this.playTone(520, 620, 0.07, 'sine', 0.04, 0);
-        }
-
-        playPhaseUp(isOverload) {
-          if (isOverload) {
-            this.playTone(300, 180, 0.25, 'sawtooth', 0.16, 0);
-            this.playTone(320, 160, 0.3, 'sawtooth', 0.16, 0.18);
-          } else {
-            this.playTone(392, 523, 0.12, 'triangle', 0.12, 0);
-            this.playTone(523, 659, 0.16, 'triangle', 0.12, 0.09);
-          }
-        }
-
-        playGameOver() {
-          this.playTone(330, 294, 0.18, 'triangle', 0.14, 0);
-          this.playTone(294, 247, 0.2, 'triangle', 0.14, 0.16);
-          this.playTone(220, 130, 0.42, 'sawtooth', 0.13, 0.34);
-        }
-      }
-
-      const sfx = new SoundEffects();
-
-      // =========================================================================
-      // 3. DOM REFERENCES & CANVAS SETUP
-      // =========================================================================
-      const canvasContainer = document.getElementById('canvas-container');
-      const canvas = document.getElementById('game-canvas');
-      const ctx = canvas.getContext('2d');
-
-      const hudScore = document.getElementById('hud-score');
-      const hudStreak = document.getElementById('hud-streak');
-      const hudMultiplier = document.getElementById('hud-multiplier');
-      const hudLives = document.getElementById('hud-lives');
-      const hudPhase = document.getElementById('hud-phase');
-      const hudPhaseMobile = document.getElementById('hud-phase-mobile');
-      const phaseDot = document.getElementById('phase-dot');
-      const phaseDotMobile = document.getElementById('phase-dot-mobile');
-      const phaseBanner = document.getElementById('phase-banner');
-      const phaseBannerText = document.getElementById('phase-banner-text');
-
-      const startOverlay = document.getElementById('start-overlay');
-      const gameoverOverlay = document.getElementById('gameover-overlay');
-      const startBtn = document.getElementById('start-btn');
-      const restartBtn = document.getElementById('restart-btn');
-      const copyScoreBtn = document.getElementById('copy-score-btn');
-      const sfxToggleBtn = document.getElementById('sfx-toggle');
-
-      const goScore = document.getElementById('go-score');
-      const goBest = document.getElementById('go-best');
-      const goCaught = document.getElementById('go-caught');
-      const goAccuracy = document.getElementById('go-accuracy');
-      const goTime = document.getElementById('go-time');
-      const goPhase = document.getElementById('go-phase');
-      const reportUniqueCount = document.getElementById('report-unique-count');
-      const caughtReportList = document.getElementById('caught-report-list');
-      const sharePreviewText = document.getElementById('share-preview-text');
-
-      let viewW = 0;
-      let viewH = 0;
-      let dpr = 1;
-
-      const STORAGE_KEY = 'dark_pattern_catcher_best_v2';
-      let bestScore = 0;
-      try {
-        bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
-      } catch (_) {}
-
-      // =========================================================================
-      // 4. GAME STATE & PLAYER COMPUTER MOUSE MODEL
-      // =========================================================================
       const state = {
         mode: 'start', // 'start' | 'playing' | 'gameover'
         score: 0,
@@ -808,40 +818,60 @@
         darkCaught: 0,
         darkTotalSeen: 0,
         benignCaught: 0,
-        caughtLog: new Map(), // title -> { title, tag, severe, points, explanation, count }
+        caughtLog: new Map(),
         shakeTimer: 0,
         shakeIntensity: 0,
+        stars: [],
         cards: [],
         particles: [],
         floatingTexts: [],
         keys: { left: false, right: false },
         pointerActive: false,
-        targetMouseX: null,
-        mouse: {
+        targetShipX: null,
+        ship: {
           x: 0,
           y: 0,
-          w: 60,
-          h: 84,
+          w: 68,
+          h: 72,
           speed: 700,
           tilt: 0,
-          clickFlashLeft: 0,
-          clickFlashRight: 0,
+          flashCatch: 0,
+          flashDamage: 0,
           pulsePhase: 0
         }
       };
 
-      function updateMouseDimensions() {
-        const isCompact = viewW < 520;
-        state.mouse.w = isCompact ? 52 : 62;
-        state.mouse.h = isCompact ? 74 : 86;
-        const bottomMargin = isCompact ? 22 : 28;
-        state.mouse.y = Math.max(state.mouse.h + 40, viewH - bottomMargin - state.mouse.h / 2);
+      function initStars() {
+        const starCount = Math.max(75, Math.min(160, Math.floor((viewW * viewH) / 6000)));
+        state.stars = [];
+        for (let i = 0; i < starCount; i++) {
+          const layer = i % 3;
+          const size = layer === 2 ? 3 : (layer === 1 ? 2 : 1.5);
+          const speed = layer === 2 ? 78 : (layer === 1 ? 44 : 20);
+          state.stars.push({
+            x: Math.random() * viewW,
+            y: Math.random() * viewH,
+            size,
+            speed,
+            color: STAR_COLORS[i % STAR_COLORS.length],
+            twinklePhase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 2.2 + Math.random() * 4.2
+          });
+        }
+      }
 
-        if (!state.mouse.x || state.mouse.x <= 0 || state.mode === 'start') {
-          state.mouse.x = viewW / 2;
+      function updateShipDimensions() {
+        const isCompact = viewW < 520;
+        state.ship.w = isCompact ? 60 : 72;
+        state.ship.h = isCompact ? 64 : 76;
+        const bottomMargin = isCompact ? 22 : 28;
+        state.ship.y = Math.max(state.ship.h + 40, viewH - bottomMargin - state.ship.h / 2);
+
+        if (!state.ship.x || state.ship.x <= 0 || state.mode === 'start') {
+          state.ship.x = viewW / 2;
         } else {
-          const halfW = state.mouse.w / 2 + 8;
-          state.mouse.x = Math.max(halfW, Math.min(viewW - halfW, state.mouse.x));
+          const halfW = state.ship.w / 2 + 8;
+          state.ship.x = Math.max(halfW, Math.min(viewW - halfW, state.ship.x));
         }
       }
 
@@ -857,7 +887,15 @@
         canvas.style.height = `${viewH}px`;
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        updateMouseDimensions();
+        if (state.stars.length === 0) {
+          initStars();
+        } else {
+          for (const star of state.stars) {
+            if (star.x > viewW) star.x = Math.random() * viewW;
+            if (star.y > viewH) star.y = Math.random() * viewH;
+          }
+        }
+        updateShipDimensions();
       }
 
       // =========================================================================
@@ -865,7 +903,6 @@
       // =========================================================================
       function getCardDimensions() {
         const isCompact = viewW < 560;
-        // Larger cards so 15px-16px bold text and 12px badges fit comfortably
         const w = isCompact ? Math.min(184, Math.floor(viewW * 0.46)) : 226;
         const h = isCompact ? 70 : 78;
         return { w, h };
@@ -1171,11 +1208,11 @@
         state.cards = [];
         state.particles = [];
         state.floatingTexts = [];
-        state.targetMouseX = null;
+        state.targetShipX = null;
 
-        updateMouseDimensions();
-        state.mouse.x = viewW / 2;
-        state.mouse.tilt = 0;
+        updateShipDimensions();
+        state.ship.x = viewW / 2;
+        state.ship.tilt = 0;
 
         startOverlay.classList.add('hidden');
         gameoverOverlay.classList.add('hidden');
@@ -1188,7 +1225,6 @@
         caughtReportList.innerHTML = '';
         const entries = Array.from(state.caughtLog.values());
 
-        // Sort severe (500-pt DFA/Blacklisted) first, then by catch count, then alphabetically
         entries.sort((a, b) => {
           if (a.severe !== b.severe) return a.severe ? -1 : 1;
           if (b.count !== a.count) return b.count - a.count;
@@ -1314,9 +1350,20 @@
       // 8. UPDATE LOOP (MOVEMENT, COLLISIONS, PHASES)
       // =========================================================================
       function update(dt) {
-        state.mouse.pulsePhase += dt * 4;
-        if (state.mouse.clickFlashLeft > 0) state.mouse.clickFlashLeft = Math.max(0, state.mouse.clickFlashLeft - dt * 4);
-        if (state.mouse.clickFlashRight > 0) state.mouse.clickFlashRight = Math.max(0, state.mouse.clickFlashRight - dt * 4);
+        state.ship.pulsePhase += dt * 4;
+        if (state.ship.flashCatch > 0) state.ship.flashCatch = Math.max(0, state.ship.flashCatch - dt * 4);
+        if (state.ship.flashDamage > 0) state.ship.flashDamage = Math.max(0, state.ship.flashDamage - dt * 4);
+
+        // Animate multi-layer twinkling retro starfield
+        const isOverloadStarSpeed = state.mode === 'playing' && PHASES[state.phaseIndex].id === 4 ? 1.85 : 1;
+        for (const star of state.stars) {
+          star.y += star.speed * isOverloadStarSpeed * dt;
+          star.twinklePhase += star.twinkleSpeed * dt;
+          if (star.y > viewH + 4) {
+            star.y = -4;
+            star.x = Math.random() * viewW;
+          }
+        }
 
         if (state.shakeTimer > 0) {
           state.shakeTimer = Math.max(0, state.shakeTimer - dt);
@@ -1347,26 +1394,26 @@
         state.elapsed += dt;
         evaluatePhase();
 
-        // Player Computer Mouse Horizontal Movement
-        const m = state.mouse;
-        const prevX = m.x;
-        const halfW = m.w * 0.5 + 8;
+        // Player Galaga Starfighter Horizontal Movement
+        const s = state.ship;
+        const prevX = s.x;
+        const halfW = s.w * 0.5 + 8;
 
         if (state.keys.left && !state.keys.right) {
-          state.targetMouseX = null;
-          m.x -= m.speed * dt;
+          state.targetShipX = null;
+          s.x -= s.speed * dt;
         } else if (state.keys.right && !state.keys.left) {
-          state.targetMouseX = null;
-          m.x += m.speed * dt;
-        } else if (state.targetMouseX !== null) {
-          const diff = state.targetMouseX - m.x;
-          m.x += diff * Math.min(1, dt * 22);
+          state.targetShipX = null;
+          s.x += s.speed * dt;
+        } else if (state.targetShipX !== null) {
+          const diff = state.targetShipX - s.x;
+          s.x += diff * Math.min(1, dt * 22);
         }
 
-        m.x = Math.max(halfW, Math.min(viewW - halfW, m.x));
-        const vx = (m.x - prevX) / Math.max(0.001, dt);
+        s.x = Math.max(halfW, Math.min(viewW - halfW, s.x));
+        const vx = (s.x - prevX) / Math.max(0.001, dt);
         const targetTilt = Math.max(-0.22, Math.min(0.22, vx * 0.00028));
-        m.tilt += (targetTilt - m.tilt) * Math.min(1, dt * 14);
+        s.tilt += (targetTilt - s.tilt) * Math.min(1, dt * 14);
 
         // Card Spawning
         const currentPhase = PHASES[state.phaseIndex];
@@ -1389,12 +1436,12 @@
         }
         enforceCardSeparation();
 
-        // Catch Box around Computer Mouse Icon
+        // Catch Box around Galaga Starfighter
         const catchBox = {
-          left: m.x - m.w * 0.62,
-          right: m.x + m.w * 0.62,
-          top: m.y - m.h * 0.55,
-          bottom: m.y + m.h * 0.52
+          left: s.x - s.w * 0.62,
+          right: s.x + s.w * 0.62,
+          top: s.y - s.h * 0.55,
+          bottom: s.y + s.h * 0.52
         };
 
         // Check Collisions & Offscreen Exits
@@ -1416,7 +1463,6 @@
               state.darkCaught += 1;
               state.darkTotalSeen += 1;
 
-              // Record in session log for the end-of-game report
               const existing = state.caughtLog.get(c.title);
               if (existing) {
                 existing.count += 1;
@@ -1435,13 +1481,13 @@
               const pts = c.points + bonus;
               state.score += pts;
               state.streak += 1;
-              m.clickFlashLeft = 1;
+              s.flashCatch = 1;
 
               sfx.playCatchDark(state.streak, c.severe);
               if (c.severe) {
                 spawnParticles(c.x, c.y, '#ef4444', 24);
                 spawnParticles(c.x, c.y, '#fbbf24', 12);
-                spawnFloatingText(c.x, c.y - 20, `★ +${pts}!`, '#fde047', true);
+                spawnFloatingText(c.x, c.y - 20, `+${pts}!`, '#fde047', true);
               } else {
                 spawnParticles(c.x, c.y, '#fb7185', 16);
                 spawnFloatingText(c.x, c.y - 18, `+${pts}`, '#fda4af', false);
@@ -1453,7 +1499,7 @@
               state.lives = Math.max(0, state.lives - 1);
               state.shakeTimer = 0.25;
               state.shakeIntensity = 7;
-              m.clickFlashRight = 1;
+              s.flashDamage = 1;
 
               sfx.playDamage();
               spawnParticles(c.x, c.y, '#34d399', 16);
@@ -1497,7 +1543,7 @@
       }
 
       // =========================================================================
-      // 9. CANVAS RENDERING (BACKGROUND, CARDS, SPIKEY SEVERE CARDS, MOUSE ICON)
+      // 9. CANVAS RENDERING (STARFIELD, CARDS, SPIKEY SEVERE CARDS, GALAGA SHIP)
       // =========================================================================
       function drawRoundedRect(context, x, y, width, height, radius) {
         const r = Math.min(radius, width * 0.5, height * 0.5);
@@ -1514,7 +1560,6 @@
         context.closePath();
       }
 
-      // Draws a crisp serrated/spikey perimeter around high-severity 500-point cards
       function drawSpikeyRectPath(context, left, top, width, height, spikeDepth = 6) {
         const stepX = 14;
         const stepY = 13;
@@ -1580,16 +1625,29 @@
       }
 
       function drawBackground() {
-        ctx.fillStyle = '#070b14';
+        ctx.fillStyle = '#050811';
         ctx.fillRect(0, 0, viewW, viewH);
 
         const isOverload = state.mode === 'playing' && PHASES[state.phaseIndex].id === 4;
+
+        // Multi-layered twinkling retro pixel stars
+        for (const star of state.stars) {
+          const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(star.twinklePhase));
+          ctx.save();
+          ctx.globalAlpha = twinkle;
+          ctx.fillStyle = isOverload && star.size >= 3 ? '#fda4af' : star.color;
+          const sz = Math.round(star.size);
+          ctx.fillRect(Math.round(star.x), Math.round(star.y), sz, sz);
+          ctx.restore();
+        }
+
+        // Subtle retro arcade horizon grid
         ctx.strokeStyle = isOverload
-          ? 'rgba(244, 63, 94, 0.09)'
-          : 'rgba(56, 189, 248, 0.055)';
+          ? 'rgba(244, 63, 94, 0.07)'
+          : 'rgba(56, 189, 248, 0.04)';
         ctx.lineWidth = 1;
 
-        const gridSize = 44;
+        const gridSize = 48;
         for (let x = (viewW % gridSize) * 0.5; x < viewW; x += gridSize) {
           ctx.beginPath();
           ctx.moveTo(x, 0);
@@ -1604,7 +1662,7 @@
         }
 
         // Bottom Defender Rail Line
-        const railY = state.mouse.y;
+        const railY = state.ship.y;
         const railGrad = ctx.createLinearGradient(0, railY, viewW, railY);
         railGrad.addColorStop(0, 'rgba(56, 189, 248, 0.04)');
         railGrad.addColorStop(0.5, isOverload ? 'rgba(244, 63, 94, 0.35)' : 'rgba(56, 189, 248, 0.28)');
@@ -1669,7 +1727,7 @@
           ctx.fillStyle = '#fde047';
           ctx.fillText('★ 500 PTS', left + card.w - 11, top + 15.5, card.w * 0.42);
 
-          // Larger Bold Title (15px - 16px)
+          // Bold Title
           const titleFontSize = isCompact ? 14.5 : 16;
           ctx.font = `900 ${titleFontSize}px Inter, sans-serif`;
           ctx.textAlign = 'center';
@@ -1718,14 +1776,14 @@
           drawRoundedRect(ctx, left + 5, top + 5, card.w - 10, 21, 7);
           ctx.fill();
 
-          // Larger Category Tag Text (11px - 12px)
+          // Category Tag Text
           ctx.font = `800 ${isCompact ? 11 : 12}px Inter, sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = card.isDark ? '#fda4af' : '#6ee7b7';
           ctx.fillText(card.tag.toUpperCase(), card.x, top + 15.5, card.w - 16);
 
-          // Larger Card Title Text (14.5px - 16px)
+          // Card Title Text
           const titleFontSize = isCompact ? 14.5 : 16;
           ctx.font = `800 ${titleFontSize}px Inter, sans-serif`;
           ctx.fillStyle = '#ffffff';
@@ -1742,127 +1800,91 @@
         ctx.restore();
       }
 
-      function drawComputerMouseIcon() {
-        const m = state.mouse;
-        const w = m.w;
-        const h = m.h;
+      function drawGalagaFighterIcon() {
+        const s = state.ship;
+        const w = s.w;
+        const h = s.h;
         const halfW = w * 0.5;
-        const halfH = h * 0.5;
-        const r = halfW;
 
         ctx.save();
-        ctx.translate(m.x, m.y);
+        ctx.translate(s.x, s.y);
 
-        // 1. Ambient Catch-Zone Aura & Magnetic Target Ring
-        const pulse = 0.5 + 0.5 * Math.sin(m.pulsePhase);
-        const auraGrad = ctx.createRadialGradient(0, 0, halfW * 0.3, 0, 0, halfW * 1.75);
-        auraGrad.addColorStop(0, `rgba(56, 189, 248, ${0.26 + pulse * 0.1})`);
+        // 1. Ambient Catch-Zone Aura & Tractor-Beam Halo
+        const pulse = 0.5 + 0.5 * Math.sin(s.pulsePhase);
+        const auraGrad = ctx.createRadialGradient(0, 0, halfW * 0.25, 0, 0, halfW * 1.65);
+        if (s.flashCatch > 0) {
+          auraGrad.addColorStop(0, `rgba(244, 63, 94, ${0.35 + s.flashCatch * 0.35})`);
+        } else if (s.flashDamage > 0) {
+          auraGrad.addColorStop(0, `rgba(16, 185, 129, ${0.35 + s.flashDamage * 0.35})`);
+        } else {
+          auraGrad.addColorStop(0, `rgba(56, 189, 248, ${0.22 + pulse * 0.1})`);
+        }
         auraGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
         ctx.fillStyle = auraGrad;
         ctx.beginPath();
-        ctx.arc(0, 0, halfW * 1.75, 0, Math.PI * 2);
+        ctx.arc(0, 0, halfW * 1.65, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = `rgba(56, 189, 248, ${0.28 + pulse * 0.18})`;
-        ctx.lineWidth = 1.5;
-        drawRoundedRect(ctx, -halfW - 9, -halfH - 5, w + 18, h + 10, r + 8);
-        ctx.stroke();
+        // Subtle banking tilt when flying left/right
+        ctx.rotate(s.tilt);
 
-        ctx.rotate(m.tilt);
+        // 15x16 Retro Pixel-Art Sprite Grid (classic Galaga white/red/blue starfighter)
+        const sprite = [
+          '.......W.......',
+          '.......W.......',
+          '......WWW......',
+          '......WCW......',
+          '......WCW......',
+          '.....WWCWW.....',
+          'R....WWWWW....R',
+          'R...RWWWWWR...R',
+          'R.WWRWWWWWRWW.R',
+          'RBWWRWWWWWRWWBR',
+          'RBWWRWRRRWRWWBR',
+          'RBWWRRRRRRRWWBR',
+          'RBWW.WWWWW.WWBR',
+          'R....W...W....R',
+          '.....F...F.....',
+          '.....Y...Y.....'
+        ];
 
-        // 2. Curved Mouse Cable extending downward to bottom edge
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(0, halfH - 1);
-        ctx.bezierCurveTo(
-          -m.tilt * 45,
-          halfH + 14,
-          m.tilt * 55,
-          halfH + 26,
-          0,
-          halfH + 40
-        );
-        ctx.stroke();
+        const flicker = Math.sin(s.pulsePhase * 4.5) > 0;
+        const palette = {
+          W: s.flashCatch > 0.3 ? '#ffe4e6' : (s.flashDamage > 0.3 ? '#d1fae5' : '#f8fafc'),
+          R: s.flashDamage > 0.3 ? '#10b981' : '#ef4444',
+          B: '#38bdf8',
+          C: '#0284c7',
+          F: flicker ? '#f97316' : '#ef4444',
+          Y: flicker ? '#fde047' : '#f59e0b'
+        };
 
-        // 3. Outer Shadow & Main Computer Mouse Chassis
-        ctx.shadowColor = 'rgba(14, 165, 233, 0.55)';
-        ctx.shadowBlur = 16;
-        ctx.shadowOffsetY = 4;
+        const cols = 15;
+        const rows = sprite.length;
+        const pxW = w / cols;
+        const pxH = h / rows;
+        const startX = -w * 0.5;
+        const startY = -h * 0.5;
 
-        const bodyGrad = ctx.createLinearGradient(0, -halfH, 0, halfH);
-        bodyGrad.addColorStop(0, '#1e293b');
-        bodyGrad.addColorStop(0.55, '#0f172a');
-        bodyGrad.addColorStop(1, '#090d16');
+        ctx.shadowColor = s.flashCatch > 0
+          ? 'rgba(244, 63, 94, 0.7)'
+          : (s.flashDamage > 0 ? 'rgba(16, 185, 129, 0.7)' : 'rgba(56, 189, 248, 0.45)');
+        ctx.shadowBlur = 12;
 
-        drawRoundedRect(ctx, -halfW, -halfH, w, h, r);
-        ctx.fillStyle = bodyGrad;
-        ctx.fill();
-
-        ctx.shadowColor = 'transparent';
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
-
-        // 4. Button Click Highlights
-        const splitY = -halfH + h * 0.42;
-
-        if (m.clickFlashLeft > 0) {
-          ctx.save();
-          drawRoundedRect(ctx, -halfW, -halfH, w, h, r);
-          ctx.clip();
-          ctx.fillStyle = `rgba(244, 63, 94, ${m.clickFlashLeft * 0.65})`;
-          ctx.fillRect(-halfW, -halfH, halfW, h * 0.42);
-          ctx.restore();
+        for (let r = 0; r < rows; r++) {
+          const rowStr = sprite[r];
+          if (r === 15 && !flicker) continue;
+          for (let c = 0; c < cols; c++) {
+            const ch = rowStr[c];
+            if (ch === '.') continue;
+            ctx.fillStyle = palette[ch];
+            ctx.fillRect(
+              Math.floor(startX + c * pxW),
+              Math.floor(startY + r * pxH),
+              Math.ceil(pxW),
+              Math.ceil(pxH)
+            );
+          }
         }
-
-        if (m.clickFlashRight > 0) {
-          ctx.save();
-          drawRoundedRect(ctx, -halfW, -halfH, w, h, r);
-          ctx.clip();
-          ctx.fillStyle = `rgba(16, 185, 129, ${m.clickFlashRight * 0.65})`;
-          ctx.fillRect(0, -halfH, halfW, h * 0.42);
-          ctx.restore();
-        }
-
-        // 5. Outer Crisp Rim Outline
-        drawRoundedRect(ctx, -halfW, -halfH, w, h, r);
-        ctx.lineWidth = 2.75;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.stroke();
-
-        // 6. Left & Right Mouse Button Divider Lines
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2;
-
-        ctx.beginPath();
-        ctx.moveTo(-halfW + 1, splitY);
-        ctx.lineTo(halfW - 1, splitY);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(0, -halfH + 1);
-        ctx.lineTo(0, splitY);
-        ctx.stroke();
-
-        // 7. Glowing Scroll Wheel
-        const wheelW = Math.max(7, w * 0.14);
-        const wheelH = Math.max(15, h * 0.2);
-        const wheelY = -halfH + h * 0.13;
-
-        drawRoundedRect(ctx, -wheelW * 0.5, wheelY, wheelW, wheelH, wheelW * 0.5);
-        ctx.fillStyle = '#f43f5e';
-        ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#fda4af';
-        ctx.stroke();
-
-        // 8. Subtle Palm Emblem Arc
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
-        ctx.lineWidth = 1.75;
-        ctx.beginPath();
-        ctx.arc(0, halfH * 0.25, halfW * 0.45, Math.PI * 0.15, Math.PI * 0.85);
-        ctx.stroke();
 
         ctx.restore();
       }
@@ -1907,7 +1929,7 @@
           drawFallingCard(card);
         }
 
-        drawComputerMouseIcon();
+        drawGalagaFighterIcon();
         drawParticlesAndPopups();
 
         ctx.restore();
@@ -1933,7 +1955,7 @@
       // =========================================================================
       function updateTargetFromClientX(clientX) {
         const rect = canvas.getBoundingClientRect();
-        state.targetMouseX = clientX - rect.left;
+        state.targetShipX = clientX - rect.left;
       }
 
       canvas.addEventListener('pointerdown', (e) => {
