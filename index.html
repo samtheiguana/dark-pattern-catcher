@@ -33,7 +33,7 @@
 
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 20px rgba(244, 63, 94, 0.35); }
-      50% { box-shadow: 0 0 36px rgba(244, 63, 94, 0.7); }
+      50% { box-shadow: 0 0 36px rgba(244, 63, 94, 0.75); }
     }
 
     .overload-pulse {
@@ -50,42 +50,58 @@
     .phase-banner-anim {
       animation: bannerSlide 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* Custom subtle scrollbar for the Game Over report */
+    .report-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .report-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 999px;
+    }
+    .report-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.55);
+      border-radius: 999px;
+    }
+    .report-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.8);
+    }
   </style>
 </head>
 <body class="text-slate-100 flex flex-col items-center justify-center relative">
 
   <!-- Main Responsive Arena Wrapper -->
-  <div id="arena-wrapper" class="relative w-full h-full max-w-5xl mx-auto flex flex-col overflow-hidden bg-slate-950/90 sm:border-x sm:border-slate-800/80 shadow-2xl">
+  <div id="arena-wrapper" class="relative w-full h-full max-w-6xl mx-auto flex flex-col overflow-hidden bg-slate-950/90 sm:border-x sm:border-slate-800/80 shadow-2xl">
 
     <!-- Top HUD Bar -->
-    <header id="hud-bar" class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3 bg-slate-900/90 backdrop-blur-md border-b border-slate-800/90">
+    <header id="hud-bar" class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3.5 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/90">
       <!-- Score & Streak -->
-      <div class="flex items-center gap-3 sm:gap-5">
+      <div class="flex items-center gap-4 sm:gap-6">
         <div class="flex flex-col">
-          <span class="text-[10px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">SCORE</span>
-          <span id="hud-score" class="text-lg sm:text-2xl font-black text-white tabular-nums leading-tight">0</span>
+          <span class="text-[11px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">SCORE</span>
+          <span id="hud-score" class="text-xl sm:text-3xl font-black text-white tabular-nums leading-tight">0</span>
         </div>
 
         <div class="flex flex-col">
-          <span class="text-[10px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">STREAK</span>
+          <span class="text-[11px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">STREAK</span>
           <div class="flex items-center gap-1.5">
-            <span id="hud-streak" class="text-base sm:text-xl font-extrabold text-amber-400 tabular-nums leading-tight">0</span>
-            <span id="hud-multiplier" class="hidden px-1.5 py-0.5 text-[10px] sm:text-xs font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40">2x</span>
+            <span id="hud-streak" class="text-lg sm:text-2xl font-extrabold text-amber-400 tabular-nums leading-tight">0</span>
+            <span id="hud-multiplier" class="hidden px-2 py-0.5 text-xs font-extrabold rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40">2x</span>
           </div>
         </div>
       </div>
 
       <!-- Current Phase Pill (Desktop/Tablet) -->
-      <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700/80">
-        <span id="phase-dot" class="w-2 h-2 rounded-full bg-sky-400"></span>
-        <span id="hud-phase" class="text-xs font-bold tracking-wide text-slate-200">Phase 1: Cookie Consent</span>
+      <div class="hidden md:flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-800/90 border border-slate-700/80">
+        <span id="phase-dot" class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+        <span id="hud-phase" class="text-sm font-bold tracking-wide text-slate-200">Phase 1: Cookie Consent</span>
       </div>
 
       <!-- UX Integrity (Lives) & Audio Toggle -->
-      <div class="flex items-center gap-3 sm:gap-4">
+      <div class="flex items-center gap-3 sm:gap-5">
         <div class="flex flex-col items-end">
-          <span class="text-[10px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">UX INTEGRITY</span>
-          <div id="hud-lives" class="flex items-center gap-1 text-base sm:text-lg leading-tight" aria-label="Lives">
+          <span class="text-[11px] sm:text-xs font-bold tracking-wider text-slate-400 uppercase">UX INTEGRITY</span>
+          <div id="hud-lives" class="flex items-center gap-1 text-lg sm:text-xl leading-tight" aria-label="Lives">
             <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
           </div>
         </div>
@@ -93,7 +109,7 @@
         <button
           id="sfx-toggle"
           type="button"
-          class="px-2.5 py-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer"
+          class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border border-slate-700 text-xs sm:text-sm font-bold text-slate-200 transition cursor-pointer"
           title="Toggle Sound Effects"
         >
           🔊 SFX ON
@@ -102,9 +118,9 @@
     </header>
 
     <!-- Mobile Phase Strip -->
-    <div class="md:hidden relative z-20 flex items-center justify-center gap-2 py-1 px-3 bg-slate-900/75 border-b border-slate-800/60">
+    <div class="md:hidden relative z-20 flex items-center justify-center gap-2 py-1.5 px-3 bg-slate-900/80 border-b border-slate-800/60">
       <span id="phase-dot-mobile" class="w-2 h-2 rounded-full bg-sky-400"></span>
-      <span id="hud-phase-mobile" class="text-[11px] font-bold tracking-wide text-slate-300">Phase 1: Cookie Consent</span>
+      <span id="hud-phase-mobile" class="text-xs font-bold tracking-wide text-slate-300">Phase 1: Cookie Consent</span>
     </div>
 
     <!-- Playable Canvas Container -->
@@ -114,9 +130,9 @@
       <!-- Floating Phase Announcement Banner -->
       <div
         id="phase-banner"
-        class="hidden pointer-events-none absolute top-5 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-xl text-center whitespace-nowrap"
+        class="hidden pointer-events-none absolute top-5 left-1/2 -translate-x-1/2 z-20 px-5 py-2.5 rounded-2xl bg-slate-900/95 border border-slate-700 shadow-xl text-center whitespace-nowrap"
       >
-        <span id="phase-banner-text" class="text-xs sm:text-sm font-black tracking-wider uppercase text-sky-300">PHASE 2: CHECKOUT FUNNEL</span>
+        <span id="phase-banner-text" class="text-sm sm:text-base font-black tracking-wider uppercase text-sky-300">PHASE 2: CHECKOUT FUNNEL</span>
       </div>
 
       <!-- Start Screen Overlay -->
@@ -124,7 +140,7 @@
         id="start-overlay"
         class="absolute inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm overflow-y-auto"
       >
-        <div class="w-full max-w-lg rounded-3xl bg-slate-900/95 border border-slate-800 p-5 sm:p-7 shadow-2xl text-center my-auto">
+        <div class="w-full max-w-xl rounded-3xl bg-slate-900/95 border border-slate-800 p-5 sm:p-7 shadow-2xl text-center my-auto">
           <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-sky-500/20 border border-slate-700/80 mb-3 shadow-inner">
             <!-- Mini Computer Mouse Icon -->
             <svg class="w-8 h-8 text-sky-400" viewBox="0 0 36 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -138,34 +154,38 @@
           <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white mb-2">
             DARK PATTERN CATCHER
           </h1>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 max-w-md mx-auto">
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5 max-w-lg mx-auto">
             Catch every dark pattern and deceptive design before it reaches the user! But make sure to let fair, transparent design pass safely through.
           </p>
 
-          <!-- Rule Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-left">
-            <div class="p-3.5 rounded-2xl bg-rose-950/50 border border-rose-500/40 flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-lg shrink-0">
-                🪤
+          <!-- Rule Cards (3 Types) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-5 text-left">
+            <div class="p-3.5 rounded-2xl bg-rose-950/50 border border-rose-500/40 flex flex-col justify-between gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🪤</span>
+                <span class="text-xs sm:text-sm font-extrabold text-rose-200 leading-tight">Dark Patterns</span>
               </div>
-              <div>
-                <div class="text-xs sm:text-sm font-extrabold text-rose-200">Catch Dark Patterns</div>
-                <div class="text-[11px] font-semibold text-rose-300/90">+100 pts (+Streak)</div>
-              </div>
+              <div class="text-xs font-bold text-rose-300">+100 pts (+Streak)</div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg shrink-0">
-                🛡️
+            <div class="p-3.5 rounded-2xl bg-red-950/75 border-2 border-red-500/80 flex flex-col justify-between gap-1.5 shadow-lg shadow-red-950/60">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">💥</span>
+                <span class="text-xs sm:text-sm font-black text-red-200 leading-tight">Severe / Prohibited</span>
               </div>
-              <div>
-                <div class="text-xs sm:text-sm font-extrabold text-emerald-200">Let Benign UX Pass</div>
-                <div class="text-[11px] font-semibold text-emerald-300/90">Catching = -1 Life</div>
+              <div class="text-xs font-black text-amber-300">★ +500 pts (+Streak)</div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 flex flex-col justify-between gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🛡️</span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-200 leading-tight">Let Benign UX Pass</span>
               </div>
+              <div class="text-xs font-bold text-emerald-300">Catching = -1 Life</div>
             </div>
           </div>
 
-          <p class="text-[11px] sm:text-xs font-medium text-slate-400 mb-5">
+          <p class="text-xs sm:text-sm font-medium text-slate-400 mb-5">
             Move with Mouse / Touch or <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">→</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">A</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200">D</kbd> keys
           </p>
 
@@ -182,50 +202,70 @@
       <!-- Game Over Overlay -->
       <div
         id="gameover-overlay"
-        class="hidden absolute inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto"
+        class="hidden absolute inset-0 z-30 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto"
       >
-        <div class="w-full max-w-lg rounded-3xl bg-slate-900/95 border border-slate-800 p-5 sm:p-7 shadow-2xl text-center my-auto">
-          <div class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-black tracking-widest uppercase mb-2">
-            GAME OVER
+        <div class="w-full max-w-2xl rounded-3xl bg-slate-900/95 border border-slate-800 p-4 sm:p-6 shadow-2xl text-center my-auto max-h-[94vh] flex flex-col">
+          <div class="shrink-0">
+            <div class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-black tracking-widest uppercase mb-1.5">
+              GAME OVER
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-4">
+              Who Let the Dark Patterns Out?
+            </h2>
+
+            <!-- 4 Stat Boxes -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 mb-3.5 text-left">
+              <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
+                <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">FINAL SCORE</div>
+                <div id="go-score" class="text-lg sm:text-xl font-black text-white tabular-nums">0</div>
+                <div id="go-best" class="text-[11px] font-bold text-amber-400 mt-0.5">Best: 0</div>
+              </div>
+
+              <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
+                <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">TRAPS CAUGHT</div>
+                <div id="go-caught" class="text-lg sm:text-xl font-black text-rose-400 tabular-nums">0</div>
+                <div id="go-accuracy" class="text-[11px] font-semibold text-slate-400 mt-0.5">0% accuracy</div>
+              </div>
+
+              <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
+                <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">SURVIVED</div>
+                <div id="go-time" class="text-lg sm:text-xl font-extrabold text-sky-300 tabular-nums">0.0s</div>
+              </div>
+
+              <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
+                <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase">PHASE REACHED</div>
+                <div id="go-phase" class="text-xs font-extrabold text-slate-200 leading-snug mt-0.5">Phase 1</div>
+              </div>
+            </div>
           </div>
 
-          <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-5">
-            Who Let the Dark Patterns Out?
-          </h2>
-
-          <!-- 4 Stat Boxes -->
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-4 text-left">
-            <div class="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-              <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">FINAL SCORE</div>
-              <div id="go-score" class="text-xl sm:text-2xl font-black text-white tabular-nums">0</div>
-              <div id="go-best" class="text-[11px] font-bold text-amber-400 mt-0.5">Best: 0</div>
+          <!-- Scrollable Middle Section: Detailed Report + Share Preview -->
+          <div class="flex-1 min-h-0 overflow-y-auto report-scroll space-y-3 mb-3.5 pr-1 text-left">
+            <!-- Detailed Regulatory Report of Caught Dark Patterns -->
+            <div class="p-3 sm:p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-black uppercase tracking-wider text-rose-300">
+                  📋 Caught Dark Patterns Report
+                </span>
+                <span id="report-unique-count" class="text-[11px] font-bold text-slate-400">
+                  0 unique patterns
+                </span>
+              </div>
+              <div id="caught-report-list" class="space-y-2">
+                <!-- Populated dynamically on Game Over -->
+              </div>
             </div>
 
-            <div class="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-              <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">TRAPS CAUGHT</div>
-              <div id="go-caught" class="text-xl sm:text-2xl font-black text-rose-400 tabular-nums">0</div>
-              <div id="go-accuracy" class="text-[11px] font-semibold text-slate-400 mt-0.5">0% accuracy</div>
+            <!-- Share Preview Text Box -->
+            <div class="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Share Preview</div>
+              <pre id="share-preview-text" class="text-xs text-slate-300 font-sans whitespace-pre-wrap leading-relaxed"></pre>
             </div>
-
-            <div class="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-              <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">SURVIVED</div>
-              <div id="go-time" class="text-lg sm:text-xl font-extrabold text-sky-300 tabular-nums">0.0s</div>
-            </div>
-
-            <div class="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/80">
-              <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">PHASE REACHED</div>
-              <div id="go-phase" class="text-xs sm:text-sm font-extrabold text-slate-200 leading-snug mt-0.5">Phase 1</div>
-            </div>
-          </div>
-
-          <!-- Share Preview Text Box -->
-          <div class="mb-4 p-3 rounded-2xl bg-slate-950/90 border border-slate-800 text-left">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Share Preview</div>
-            <pre id="share-preview-text" class="text-xs text-slate-300 font-sans whitespace-pre-wrap leading-relaxed"></pre>
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="shrink-0 flex flex-col sm:flex-row gap-2.5">
             <button
               id="copy-score-btn"
               type="button"
@@ -247,9 +287,9 @@
     </div>
 
     <!-- Bottom Footer Hint -->
-    <footer class="relative z-20 py-1.5 px-3 bg-slate-900/90 border-t border-slate-800/80 text-center">
-      <p class="text-[11px] sm:text-xs font-medium text-slate-400">
-        Drag cursor or use ← → keys • Catch <span class="text-rose-400 font-bold">RED</span> • Dodge <span class="text-emerald-400 font-bold">GREEN</span>
+    <footer class="relative z-20 py-1.5 px-3 bg-slate-900/95 border-t border-slate-800/80 text-center">
+      <p class="text-xs sm:text-sm font-medium text-slate-400">
+        Drag cursor or use ← → keys • Catch <span class="text-rose-400 font-bold">RED</span> (<span class="text-amber-300 font-bold">★ Spikey = 500 pts</span>) • Dodge <span class="text-emerald-400 font-bold">GREEN</span>
       </p>
     </footer>
   </div>
@@ -259,54 +299,304 @@
       'use strict';
 
       // =========================================================================
-      // 1. PATTERN & BENIGN UX DATASETS (Exact Requested Text)
+      // 1. PATTERN & BENIGN UX DATASETS WITH SEVERITY & EXPLANATIONS
       // =========================================================================
       const DARK_PATTERNS = [
-        // EDPB (GDPR) Patterns — Tag: EDPB Guidance
-        { title: 'Continuous Prompting', tag: 'EDPB Guidance' },
-        { title: 'Privacy Maze', tag: 'EDPB Guidance' },
-        { title: 'Too Many Options', tag: 'EDPB Guidance' },
-        { title: 'Pre-Ticked Boxes', tag: 'EDPB Guidance' },
-        { title: 'Look Over There', tag: 'EDPB Guidance' },
-        { title: 'Emotional Steering', tag: 'EDPB Guidance' },
-        { title: 'Hidden in Plain Sight', tag: 'EDPB Guidance' },
-        { title: 'Dead-End Opt-Out', tag: 'EDPB Guidance' },
-        { title: 'Longer Than Necessary', tag: 'EDPB Guidance' },
-        { title: 'Misleading Action', tag: 'EDPB Guidance' },
-        { title: 'Lacking Hierarchy', tag: 'EDPB Guidance' },
-        { title: 'Decontextualised Settings', tag: 'EDPB Guidance' },
-        { title: 'Inconsistent Interface', tag: 'EDPB Guidance' },
-        { title: 'Language Discontinuity', tag: 'EDPB Guidance' },
-        { title: 'Conflicting Information', tag: 'EDPB Guidance' },
-        { title: 'Ambiguous Wording', tag: 'EDPB Guidance' },
+        // -----------------------------------------------------------------------
+        // HIGH-SEVERITY: Digital Fairness Act Proposal (Part III) — 500 Points
+        // -----------------------------------------------------------------------
+        {
+          title: 'Fake Popularity Claim',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Making false or unsubstantiated claims about a product\'s availability or popularity, or hiding key qualifications about demand.'
+        },
+        {
+          title: 'Persistent Scarcity',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Repeatedly displaying claims about limited stock, popularity, or expiring offers throughout checkout to manufacture false urgency.'
+        },
+        {
+          title: 'Inferred Add-On Consent',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Using pre-selected default options the consumer must reject, or inferring consent to pay for extra products or different quantities.'
+        },
+        {
+          title: 'Shaming Decline Choice',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Framing the option to decline a purchase or subscription renewal as the wrong, foolish, or harmful choice.'
+        },
+        {
+          title: 'False Single-Option',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Designing the interface to create the false impression that the consumer has no choice other than the prominently featured option.'
+        },
+        {
+          title: 'Repeated Re-Prompting',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Persistently asking consumers to make or change a choice they have already made when not required by law.'
+        },
+        {
+          title: 'Double-Negative Copy',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Using misleading or ambiguous wording, double negatives, or reversing linguistic logic mid-list to confuse user choices.'
+        },
+        {
+          title: 'Hidden Renewal Terms',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Displaying the total price, contract duration, or automatic renewal details with far less visual prominence than promotional text.'
+        },
+        {
+          title: 'Fake Alert Notification',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Sending or displaying notifications that falsely suggest another user, the trader, or a third party contacted the consumer or needs urgent action.'
+        },
+        {
+          title: 'Complex Withdrawal',
+          tag: 'DFA Proposal',
+          severe: true,
+          points: 500,
+          explanation: 'Making the steps to refuse, withdraw consent, or cancel disproportionately more numerous, complex, or time-consuming than signing up.'
+        },
 
-        // Digital Fairness Act Patterns — Tag: DFA Proposal
-        { title: 'Fake Popularity Claim', tag: 'DFA Proposal' },
-        { title: 'Persistent Scarcity', tag: 'DFA Proposal' },
-        { title: 'Inferred Add-On Consent', tag: 'DFA Proposal' },
-        { title: 'Shaming Decline Choice', tag: 'DFA Proposal' },
-        { title: 'False Single-Option', tag: 'DFA Proposal' },
-        { title: 'Repeated Re-Prompting', tag: 'DFA Proposal' },
-        { title: 'Double-Negative Copy', tag: 'DFA Proposal' },
-        { title: 'Hidden Renewal Terms', tag: 'DFA Proposal' },
-        { title: 'Fake Alert Notification', tag: 'DFA Proposal' },
-        { title: 'Complex Withdrawal', tag: 'DFA Proposal' },
+        // -----------------------------------------------------------------------
+        // HIGH-SEVERITY: UCPD Annex I Expressly Blacklisted Practices — 500 Points
+        // -----------------------------------------------------------------------
+        {
+          title: 'Bait and Switch',
+          tag: 'UCPD Guidance',
+          severe: true,
+          points: 500,
+          explanation: 'Advertising a product at an attractive price without disclosing limited availability—or refusing orders/showing defective samples—to push another item (UCPD Annex I Nos. 5 & 6).'
+        },
+        {
+          title: 'Fake Countdown Timer',
+          tag: 'UCPD Guidance',
+          severe: true,
+          points: 500,
+          explanation: 'Falsely claiming a product or special offer is only available for a very limited time using bogus countdown timers or fake low-stock alerts (UCPD Annex I No. 7).'
+        },
+        {
+          title: 'Inaccurate Market Claim',
+          tag: 'UCPD Guidance',
+          severe: true,
+          points: 500,
+          explanation: 'Passing on materially inaccurate information about market conditions or product availability to pressure consumers into worse terms (UCPD Annex I No. 18).'
+        },
+        {
+          title: 'Fake Prize Claim',
+          tag: 'UCPD Guidance',
+          severe: true,
+          points: 500,
+          explanation: 'Claiming the user has won a prize or equivalent benefit when no prize exists or claiming it requires paying money (UCPD Annex I Nos. 19 & 31).'
+        },
+        {
+          title: 'False "Free" Offer',
+          tag: 'UCPD Guidance',
+          severe: true,
+          points: 500,
+          explanation: 'Describing a product or trial as "free" or "without charge" when the consumer must pay hidden or non-permitted costs (UCPD Annex I No. 20).'
+        },
+        {
+          title: 'Persistent Nagging',
+          tag: 'UCPD Guidance',
+          severe: true,
+          points: 500,
+          explanation: 'Making repeated, unwanted solicitations or pop-up intrusions during normal interactions to wear users down (UCPD Annex I No. 26).'
+        },
 
-        // UCPD Guidance & Blacklist Patterns — Tag: UCPD Guidance
-        { title: 'Asymmetric Button Paths', tag: 'UCPD Guidance' },
-        { title: 'Reversed Yes/No Buttons', tag: 'UCPD Guidance' },
-        { title: 'Trick Question Phrasing', tag: 'UCPD Guidance' },
-        { title: 'Hidden Opt-Out Box', tag: 'UCPD Guidance' },
-        { title: 'Confirmshaming Guilt', tag: 'UCPD Guidance' },
-        { title: 'Subscription Trap', tag: 'UCPD Guidance' },
-        { title: 'Checkout Price Hike', tag: 'UCPD Guidance' },
-        { title: 'Manipulative Ranking', tag: 'UCPD Guidance' },
-        { title: 'Bait and Switch', tag: 'UCPD Guidance' },
-        { title: 'Fake Countdown Timer', tag: 'UCPD Guidance' },
-        { title: 'Inaccurate Market Claim', tag: 'UCPD Guidance' },
-        { title: 'Fake Prize Claim', tag: 'UCPD Guidance' },
-        { title: 'False "Free" Offer', tag: 'UCPD Guidance' },
-        { title: 'Persistent Nagging', tag: 'UCPD Guidance' }
+        // -----------------------------------------------------------------------
+        // STANDARD SEVERITY: EDPB Guidance (GDPR Context) — 100 Points
+        // -----------------------------------------------------------------------
+        {
+          title: 'Continuous Prompting',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Overloading: Repeatedly asking users across one or multiple devices to share extra data or grant consent until they give in out of weariness.'
+        },
+        {
+          title: 'Privacy Maze',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Overloading: Burying users under excessive information spread across multiple pages to discourage actions like deleting an account.'
+        },
+        {
+          title: 'Too Many Options',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Overloading: Confronting users with an overwhelming quantity of toggles or settings so they abandon configuring privacy controls.'
+        },
+        {
+          title: 'Pre-Ticked Boxes',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Skipping (Deceptive Snugness): Enabling data-invasive options by default instead of defaulting to privacy-protective settings.'
+        },
+        {
+          title: 'Look Over There',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Skipping: Placing data protection notices or controls alongside distracting or unrelated elements so users overlook their privacy choices.'
+        },
+        {
+          title: 'Emotional Steering',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Stirring: Using emotionally charged wording or visuals—guilt, anxiety, or reward cues—to steer users toward sharing more data.'
+        },
+        {
+          title: 'Hidden in Plain Sight',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Stirring: Making privacy information, opt-out links, or controls visually subtle using low contrast, tiny text, or hover-only links.'
+        },
+        {
+          title: 'Dead-End Opt-Out',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Obstructing: Leaving users stuck with broken links, unresponsive toggles, or no clear way to withdraw consent or exercise GDPR rights.'
+        },
+        {
+          title: 'Longer Than Necessary',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Obstructing: Adding extra steps, "Are you sure?" confirmations, or asymmetric friction when choosing privacy-protective options.'
+        },
+        {
+          title: 'Misleading Action',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Obstructing: Creating a mismatch between what a button or toggle appears to do and what actually happens behind the scenes.'
+        },
+        {
+          title: 'Lacking Hierarchy',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Fickle: Repeating data protection information in multiple places and conflicting formats without a clear structure or hierarchy.'
+        },
+        {
+          title: 'Decontextualised Settings',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Fickle: Hiding privacy controls or notices in unintuitive menus where users would not look—such as burying ad tracking under "Security".'
+        },
+        {
+          title: 'Inconsistent Interface',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Fickle: Changing design conventions, icons, or button placements across screens so habitual clicks cause unintended data sharing.'
+        },
+        {
+          title: 'Language Discontinuity',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Fickle: Failing to provide privacy notices or settings in the user\'s chosen/local language, or switching languages mid-flow.'
+        },
+        {
+          title: 'Conflicting Information',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Left in the Dark: Presenting contradictory statements or mismatched visual states (such as a red toggle for "on" or green for "off").'
+        },
+        {
+          title: 'Ambiguous Wording',
+          tag: 'EDPB Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'EDPB Left in the Dark: Using vague or incomplete phrasing—such as failing to state whether personal data remains stored after account deletion.'
+        },
+
+        // -----------------------------------------------------------------------
+        // STANDARD SEVERITY: General UCPD Guidance Practices — 100 Points
+        // -----------------------------------------------------------------------
+        {
+          title: 'Asymmetric Button Paths',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Visually highlighting one preferred button while hiding the alternative, or making the opt-in path short and the opt-out path long.'
+        },
+        {
+          title: 'Reversed Yes/No Buttons',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Swapping the positions of "Yes" and "No" buttons mid-sequence during a multi-step click flow to trigger accidental acceptance.'
+        },
+        {
+          title: 'Trick Question Phrasing',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Using confusing syntax, double negatives, or counter-intuitive checkboxes so users accidentally opt into marketing or paid extras.'
+        },
+        {
+          title: 'Hidden Opt-Out Box',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Pre-ticking add-on services or obscuring the option to book without extra insurance, fees, or ancillary packages.'
+        },
+        {
+          title: 'Confirmshaming Guilt',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Guilting users with messages like "We\'re sorry to see you go" or "Here are the benefits you will lose" alongside steering imagery.'
+        },
+        {
+          title: 'Subscription Trap',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Luring users with misleading free trials or forcing them through non-intuitive cancellation mazes where unsubscribing is far harder than joining.'
+        },
+        {
+          title: 'Checkout Price Hike',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Raising prices dynamically during checkout after adding to cart, or hiding total prices and personalized pricing calculation rules.'
+        },
+        {
+          title: 'Manipulative Ranking',
+          tag: 'UCPD Guidance',
+          severe: false,
+          points: 100,
+          explanation: 'Exploiting behavioral biases through manipulative personalized ads, search rankings, recommender systems, or attention-capturing loops.'
+        }
       ];
 
       const BENIGN_PATTERNS = [
@@ -326,6 +616,7 @@
         { title: 'Reversible Settings', tag: 'BENIGN UX' }
       ];
 
+      // Slower, well-paced falling speeds so players can comfortably read every card
       const PHASES = [
         {
           id: 1,
@@ -333,8 +624,8 @@
           banner: null,
           dotColor: 'bg-sky-400',
           minTime: 0,
-          spawnInterval: 1.25,
-          fallSpeed: 165,
+          spawnInterval: 1.55,
+          fallSpeed: 105,
           benignRatio: 0.34
         },
         {
@@ -342,9 +633,9 @@
           name: 'Phase 2: Checkout Funnel',
           banner: 'PHASE 2: CHECKOUT FUNNEL',
           dotColor: 'bg-amber-400',
-          minTime: 16,
-          spawnInterval: 0.92,
-          fallSpeed: 215,
+          minTime: 20,
+          spawnInterval: 1.22,
+          fallSpeed: 135,
           benignRatio: 0.30
         },
         {
@@ -352,9 +643,9 @@
           name: 'Phase 3: Cancellation Maze',
           banner: 'PHASE 3: CANCELLATION MAZE',
           dotColor: 'bg-orange-500',
-          minTime: 34,
-          spawnInterval: 0.68,
-          fallSpeed: 265,
+          minTime: 42,
+          spawnInterval: 0.96,
+          fallSpeed: 168,
           benignRatio: 0.25
         },
         {
@@ -362,9 +653,9 @@
           name: 'FINAL WAVE: DARK PATTERN OVERLOAD',
           banner: '⚠️ OVERLOAD WAVE! WATCH OUT!',
           dotColor: 'bg-rose-500',
-          minTime: 52,
-          spawnInterval: 0.42,
-          fallSpeed: 335,
+          minTime: 64,
+          spawnInterval: 0.62,
+          fallSpeed: 215,
           benignRatio: 0.08
         }
       ];
@@ -415,10 +706,17 @@
           } catch (_) {}
         }
 
-        playCatchDark(streak) {
-          const pitchBoost = Math.min(streak * 22, 260);
-          this.playTone(440 + pitchBoost, 660 + pitchBoost, 0.12, 'triangle', 0.15, 0);
-          this.playTone(660 + pitchBoost, 880 + pitchBoost, 0.14, 'sine', 0.12, 0.05);
+        playCatchDark(streak, isSevere = false) {
+          const pitchBoost = Math.min(streak * 20, 240);
+          if (isSevere) {
+            // High-value 3-note fanfare chime for 500-point DFA / Blacklisted traps
+            this.playTone(523.25 + pitchBoost, 659.25 + pitchBoost, 0.11, 'triangle', 0.17, 0);
+            this.playTone(659.25 + pitchBoost, 783.99 + pitchBoost, 0.12, 'triangle', 0.17, 0.06);
+            this.playTone(783.99 + pitchBoost, 1046.5 + pitchBoost, 0.18, 'sine', 0.16, 0.12);
+          } else {
+            this.playTone(440 + pitchBoost, 660 + pitchBoost, 0.12, 'triangle', 0.14, 0);
+            this.playTone(660 + pitchBoost, 880 + pitchBoost, 0.14, 'sine', 0.12, 0.05);
+          }
         }
 
         playDamage() {
@@ -480,13 +778,15 @@
       const goAccuracy = document.getElementById('go-accuracy');
       const goTime = document.getElementById('go-time');
       const goPhase = document.getElementById('go-phase');
+      const reportUniqueCount = document.getElementById('report-unique-count');
+      const caughtReportList = document.getElementById('caught-report-list');
       const sharePreviewText = document.getElementById('share-preview-text');
 
       let viewW = 0;
       let viewH = 0;
       let dpr = 1;
 
-      const STORAGE_KEY = 'dark_pattern_catcher_best_v1';
+      const STORAGE_KEY = 'dark_pattern_catcher_best_v2';
       let bestScore = 0;
       try {
         bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
@@ -508,6 +808,7 @@
         darkCaught: 0,
         darkTotalSeen: 0,
         benignCaught: 0,
+        caughtLog: new Map(), // title -> { title, tag, severe, points, explanation, count }
         shakeTimer: 0,
         shakeIntensity: 0,
         cards: [],
@@ -519,9 +820,9 @@
         mouse: {
           x: 0,
           y: 0,
-          w: 58,
-          h: 82,
-          speed: 680,
+          w: 60,
+          h: 84,
+          speed: 700,
           tilt: 0,
           clickFlashLeft: 0,
           clickFlashRight: 0,
@@ -531,8 +832,8 @@
 
       function updateMouseDimensions() {
         const isCompact = viewW < 520;
-        state.mouse.w = isCompact ? 50 : 60;
-        state.mouse.h = isCompact ? 72 : 84;
+        state.mouse.w = isCompact ? 52 : 62;
+        state.mouse.h = isCompact ? 74 : 86;
         const bottomMargin = isCompact ? 22 : 28;
         state.mouse.y = Math.max(state.mouse.h + 40, viewH - bottomMargin - state.mouse.h / 2);
 
@@ -563,57 +864,71 @@
       // 5. NON-OVERLAPPING CARD SPAWNING & PHYSICS HELPERS
       // =========================================================================
       function getCardDimensions() {
-        const isCompact = viewW < 520;
-        const w = isCompact ? Math.min(156, Math.floor(viewW * 0.43)) : 186;
-        const h = isCompact ? 54 : 60;
+        const isCompact = viewW < 560;
+        // Larger cards so 15px-16px bold text and 12px badges fit comfortably
+        const w = isCompact ? Math.min(184, Math.floor(viewW * 0.46)) : 226;
+        const h = isCompact ? 70 : 78;
         return { w, h };
       }
 
       function pickRandomItem(isDark) {
-        const pool = isDark ? DARK_PATTERNS : BENIGN_PATTERNS;
-        const entry = pool[Math.floor(Math.random() * pool.length)];
-        return {
-          title: entry.title,
-          tag: entry.tag,
-          isDark
-        };
+        if (isDark) {
+          const entry = DARK_PATTERNS[Math.floor(Math.random() * DARK_PATTERNS.length)];
+          return {
+            title: entry.title,
+            tag: entry.tag,
+            isDark: true,
+            severe: entry.severe,
+            points: entry.points,
+            explanation: entry.explanation
+          };
+        } else {
+          const entry = BENIGN_PATTERNS[Math.floor(Math.random() * BENIGN_PATTERNS.length)];
+          return {
+            title: entry.title,
+            tag: entry.tag,
+            isDark: false,
+            severe: false,
+            points: 0,
+            explanation: ''
+          };
+        }
       }
 
       function computeSafeFallSpeed(x, y, w, h, desiredSpeed) {
         let safeSpeed = desiredSpeed;
-        const padX = 14;
-        const padY = 18;
+        const padX = 16;
+        const padY = 20;
 
         for (const other of state.cards) {
           const horizOverlap = Math.abs(x - other.x) < (w + other.w) * 0.5 + padX;
           if (!horizOverlap) continue;
 
-          // If new card spawns above an existing card in the same lane, prevent overtaking
           if (y < other.y) {
             const distY = (other.y - other.h * 0.5) - (y + h * 0.5) - padY;
             if (distY <= 0) {
-              return null; // Too close vertically right now
+              return null;
             }
-            const remainingTime = Math.max(0.25, (viewH - other.y + 80) / Math.max(60, other.vy));
+            const remainingTime = Math.max(0.25, (viewH - other.y + 80) / Math.max(55, other.vy));
             const maxAllowedSpeed = other.vy + (distY / remainingTime) * 0.85;
-            safeSpeed = Math.min(safeSpeed, Math.max(95, maxAllowedSpeed));
+            safeSpeed = Math.min(safeSpeed, Math.max(72, maxAllowedSpeed));
           }
         }
         return safeSpeed;
       }
 
       function findNonOverlappingSlot(w, h, y, desiredSpeed) {
-        const margin = w * 0.5 + 12;
+        const margin = w * 0.5 + 14;
         const usableW = Math.max(20, viewW - margin * 2);
 
-        for (let attempt = 0; attempt < 18; attempt++) {
+        for (let attempt = 0; attempt < 20; attempt++) {
           const candidateX = margin + Math.random() * usableW;
           let blocked = false;
 
           for (const other of state.cards) {
             const dx = Math.abs(candidateX - other.x);
             const dy = Math.abs(y - other.y);
-            if (dx < (w + other.w) * 0.5 + 14 && dy < (h + other.h) * 0.5 + 22) {
+            if (dx < (w + other.w) * 0.5 + 16 && dy < (h + other.h) * 0.5 + 24) {
               blocked = true;
               break;
             }
@@ -635,12 +950,11 @@
         const item = pickRandomItem(isDark);
         const { w, h } = getCardDimensions();
         const spawnY = -h * 0.65;
-        const speedJitter = phase.fallSpeed * (0.94 + Math.random() * 0.14);
+        const speedJitter = phase.fallSpeed * (0.94 + Math.random() * 0.12);
 
         const slot = findNonOverlappingSlot(w, h, spawnY, speedJitter);
         if (!slot) {
-          // Delay slightly if top lanes are momentarily busy
-          state.spawnTimer = 0.14;
+          state.spawnTimer = 0.16;
           return false;
         }
 
@@ -653,6 +967,9 @@
           title: item.title,
           tag: item.tag,
           isDark: item.isDark,
+          severe: item.severe,
+          points: item.points,
+          explanation: item.explanation,
           wobblePhase: Math.random() * Math.PI * 2
         });
         return true;
@@ -661,7 +978,7 @@
       function spawnOverloadRow() {
         const phase = PHASES[3];
         const { w, h } = getCardDimensions();
-        const gap = 10;
+        const gap = 12;
         const maxCols = Math.max(2, Math.floor((viewW - 16) / (w + gap)));
         const colsToSpawn = Math.min(maxCols, 2 + Math.floor(state.overloadWaveCount / 2));
 
@@ -669,15 +986,13 @@
         const startX = (viewW - totalRowW) * 0.5 + w * 0.5;
         const spawnY = -h * 0.7;
 
-        // Ensure highest card in arena has cleared top spawn row
         for (const other of state.cards) {
-          if (other.y - other.h * 0.5 < h + 24) {
-            state.spawnTimer = 0.15;
+          if (other.y - other.h * 0.5 < h + 26) {
+            state.spawnTimer = 0.16;
             return;
           }
         }
 
-        // Choose random distinct column indices
         const indices = Array.from({ length: maxCols }, (_, i) => i);
         for (let i = indices.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -687,7 +1002,7 @@
 
         for (const colIdx of chosenCols) {
           const x = startX + colIdx * (w + gap);
-          const item = pickRandomItem(true); // Overload wave floods dark patterns
+          const item = pickRandomItem(true);
           const vy = phase.fallSpeed * (0.98 + Math.random() * 0.08);
           state.cards.push({
             x,
@@ -698,6 +1013,9 @@
             title: item.title,
             tag: item.tag,
             isDark: true,
+            severe: item.severe,
+            points: item.points,
+            explanation: item.explanation,
             wobblePhase: Math.random() * Math.PI * 2
           });
         }
@@ -705,8 +1023,8 @@
       }
 
       function enforceCardSeparation() {
-        const padX = 8;
-        const padY = 10;
+        const padX = 10;
+        const padY = 12;
         for (let i = 0; i < state.cards.length; i++) {
           for (let j = i + 1; j < state.cards.length; j++) {
             const a = state.cards[i];
@@ -717,7 +1035,6 @@
             const dy = b.y - a.y;
 
             if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
-              // Separate vertically and match velocity so upper card never overlaps lower card
               if (a.y <= b.y) {
                 a.y = b.y - minDy;
                 if (a.vy > b.vy) a.vy = b.vy;
@@ -736,28 +1053,29 @@
       function spawnParticles(x, y, color, count = 14) {
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-          const speed = 70 + Math.random() * 190;
+          const speed = 75 + Math.random() * 195;
           state.particles.push({
             x,
             y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed - 35,
-            size: 2.5 + Math.random() * 3.5,
+            size: 2.5 + Math.random() * 3.8,
             alpha: 1,
             color
           });
         }
       }
 
-      function spawnFloatingText(x, y, text, color) {
-        const clampedX = Math.max(76, Math.min(viewW - 76, x));
+      function spawnFloatingText(x, y, text, color, isLarge = false) {
+        const clampedX = Math.max(88, Math.min(viewW - 88, x));
         state.floatingTexts.push({
           x: clampedX,
           y,
           text,
           color,
+          isLarge,
           alpha: 1,
-          vy: -58
+          vy: -56
         });
       }
 
@@ -766,11 +1084,11 @@
         if (!text) return;
         phaseBannerText.textContent = text;
         phaseBannerText.className = isOverload
-          ? 'text-xs sm:text-sm font-black tracking-wider uppercase text-rose-400'
-          : 'text-xs sm:text-sm font-black tracking-wider uppercase text-sky-300';
+          ? 'text-sm sm:text-base font-black tracking-wider uppercase text-rose-400'
+          : 'text-sm sm:text-base font-black tracking-wider uppercase text-sky-300';
 
         phaseBanner.classList.remove('hidden', 'phase-banner-anim', 'overload-pulse');
-        void phaseBanner.offsetWidth; // Reflow to restart animation
+        void phaseBanner.offsetWidth;
         phaseBanner.classList.add('phase-banner-anim');
         if (isOverload) {
           phaseBanner.classList.add('overload-pulse');
@@ -783,7 +1101,7 @@
       }
 
       // =========================================================================
-      // 7. HUD & GAME FLOW MANAGEMENT
+      // 7. HUD, REPORT RENDERING & GAME FLOW MANAGEMENT
       // =========================================================================
       function updateHUD() {
         hudScore.textContent = state.score.toLocaleString();
@@ -797,7 +1115,6 @@
           hudMultiplier.classList.add('hidden');
         }
 
-        // Render Hearts
         let heartsHtml = '';
         for (let i = 0; i < state.maxLives; i++) {
           if (i < state.lives) {
@@ -811,7 +1128,7 @@
         const currentPhase = PHASES[state.phaseIndex];
         hudPhase.textContent = currentPhase.name;
         hudPhaseMobile.textContent = currentPhase.name;
-        phaseDot.className = `w-2 h-2 rounded-full ${currentPhase.dotColor}`;
+        phaseDot.className = `w-2.5 h-2.5 rounded-full ${currentPhase.dotColor}`;
         phaseDotMobile.className = `w-2 h-2 rounded-full ${currentPhase.dotColor}`;
       }
 
@@ -849,6 +1166,7 @@
         state.darkCaught = 0;
         state.darkTotalSeen = 0;
         state.benignCaught = 0;
+        state.caughtLog.clear();
         state.shakeTimer = 0;
         state.cards = [];
         state.particles = [];
@@ -864,6 +1182,84 @@
         phaseBanner.classList.add('hidden');
 
         updateHUD();
+      }
+
+      function renderCaughtReport() {
+        caughtReportList.innerHTML = '';
+        const entries = Array.from(state.caughtLog.values());
+
+        // Sort severe (500-pt DFA/Blacklisted) first, then by catch count, then alphabetically
+        entries.sort((a, b) => {
+          if (a.severe !== b.severe) return a.severe ? -1 : 1;
+          if (b.count !== a.count) return b.count - a.count;
+          return a.title.localeCompare(b.title);
+        });
+
+        reportUniqueCount.textContent = `${entries.length} unique ${entries.length === 1 ? 'pattern' : 'patterns'}`;
+
+        if (entries.length === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.className = 'text-xs text-slate-400 italic py-2';
+          emptyMsg.textContent = 'No dark patterns were caught during this run. Catch the red and spikey crimson cards to inspect them here!';
+          caughtReportList.appendChild(emptyMsg);
+          return;
+        }
+
+        for (const item of entries) {
+          const cardEl = document.createElement('div');
+          cardEl.className = item.severe
+            ? 'p-2.5 sm:p-3 rounded-xl bg-red-950/60 border border-red-500/60'
+            : 'p-2.5 sm:p-3 rounded-xl bg-slate-900/90 border border-rose-500/35';
+
+          const headerRow = document.createElement('div');
+          headerRow.className = 'flex flex-wrap items-center justify-between gap-1.5 mb-1';
+
+          const leftGroup = document.createElement('div');
+          leftGroup.className = 'flex flex-wrap items-center gap-1.5';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = item.severe
+            ? 'text-xs sm:text-sm font-black text-red-200'
+            : 'text-xs sm:text-sm font-extrabold text-rose-200';
+          titleEl.textContent = item.severe ? `💥 ${item.title}` : `🪤 ${item.title}`;
+
+          const tagBadge = document.createElement('span');
+          tagBadge.className = item.severe
+            ? 'px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide bg-red-500/30 text-red-200 border border-red-400/50'
+            : 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-rose-500/20 text-rose-300 border border-rose-400/30';
+          tagBadge.textContent = item.tag;
+
+          leftGroup.appendChild(titleEl);
+          leftGroup.appendChild(tagBadge);
+
+          const rightGroup = document.createElement('div');
+          rightGroup.className = 'flex items-center gap-1.5 shrink-0';
+
+          const ptsBadge = document.createElement('span');
+          ptsBadge.className = item.severe
+            ? 'px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/40'
+            : 'px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700';
+          ptsBadge.textContent = item.severe ? '★ 500 pts' : '100 pts';
+          rightGroup.appendChild(ptsBadge);
+
+          if (item.count > 1) {
+            const countBadge = document.createElement('span');
+            countBadge.className = 'px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-800 text-sky-300 border border-slate-700';
+            countBadge.textContent = `×${item.count}`;
+            rightGroup.appendChild(countBadge);
+          }
+
+          headerRow.appendChild(leftGroup);
+          headerRow.appendChild(rightGroup);
+
+          const descEl = document.createElement('p');
+          descEl.className = 'text-xs text-slate-300 leading-relaxed';
+          descEl.textContent = item.explanation;
+
+          cardEl.appendChild(headerRow);
+          cardEl.appendChild(descEl);
+          caughtReportList.appendChild(cardEl);
+        }
       }
 
       function triggerGameOver() {
@@ -893,7 +1289,8 @@
         goTime.textContent = formattedTime;
         goPhase.textContent = reachedPhaseName;
 
-        // Build Share Text matching requested format
+        renderCaughtReport();
+
         const baseShareLines = [
           '🎮 Dark Pattern Catcher',
           `🏆 Score: ${state.score.toLocaleString()} (Best: ${bestScore.toLocaleString()})`,
@@ -917,7 +1314,6 @@
       // 8. UPDATE LOOP (MOVEMENT, COLLISIONS, PHASES)
       // =========================================================================
       function update(dt) {
-        // Always animate subtle ambient pulse on the computer mouse
         state.mouse.pulsePhase += dt * 4;
         if (state.mouse.clickFlashLeft > 0) state.mouse.clickFlashLeft = Math.max(0, state.mouse.clickFlashLeft - dt * 4);
         if (state.mouse.clickFlashRight > 0) state.mouse.clickFlashRight = Math.max(0, state.mouse.clickFlashRight - dt * 4);
@@ -926,7 +1322,6 @@
           state.shakeTimer = Math.max(0, state.shakeTimer - dt);
         }
 
-        // Update particles
         for (let i = state.particles.length - 1; i >= 0; i--) {
           const p = state.particles[i];
           p.x += p.vx * dt;
@@ -938,11 +1333,10 @@
           }
         }
 
-        // Update floating text popups
         for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
           const ft = state.floatingTexts[i];
           ft.y += ft.vy * dt;
-          ft.alpha -= dt * 1.15;
+          ft.alpha -= dt * 1.1;
           if (ft.alpha <= 0) {
             state.floatingTexts.splice(i, 1);
           }
@@ -980,7 +1374,7 @@
         if (state.spawnTimer <= 0) {
           if (currentPhase.id === 4) {
             spawnOverloadRow();
-            state.spawnTimer = Math.max(0.32, currentPhase.spawnInterval - state.overloadWaveCount * 0.015);
+            state.spawnTimer = Math.max(0.45, currentPhase.spawnInterval - state.overloadWaveCount * 0.015);
           } else {
             spawnSingleCard();
             state.spawnTimer = currentPhase.spawnInterval;
@@ -1019,18 +1413,39 @@
 
           if (caught) {
             if (c.isDark) {
-              // Caught a Dark Pattern -> Gain Points + Streak!
               state.darkCaught += 1;
               state.darkTotalSeen += 1;
+
+              // Record in session log for the end-of-game report
+              const existing = state.caughtLog.get(c.title);
+              if (existing) {
+                existing.count += 1;
+              } else {
+                state.caughtLog.set(c.title, {
+                  title: c.title,
+                  tag: c.tag,
+                  severe: c.severe,
+                  points: c.points,
+                  explanation: c.explanation,
+                  count: 1
+                });
+              }
+
               const bonus = Math.min(state.streak * 20, 200);
-              const pts = 100 + bonus;
+              const pts = c.points + bonus;
               state.score += pts;
               state.streak += 1;
               m.clickFlashLeft = 1;
 
-              sfx.playCatchDark(state.streak);
-              spawnParticles(c.x, c.y, '#fb7185', 16);
-              spawnFloatingText(c.x, c.y - 18, `+${pts}`, '#fda4af');
+              sfx.playCatchDark(state.streak, c.severe);
+              if (c.severe) {
+                spawnParticles(c.x, c.y, '#ef4444', 24);
+                spawnParticles(c.x, c.y, '#fbbf24', 12);
+                spawnFloatingText(c.x, c.y - 20, `★ +${pts}!`, '#fde047', true);
+              } else {
+                spawnParticles(c.x, c.y, '#fb7185', 16);
+                spawnFloatingText(c.x, c.y - 18, `+${pts}`, '#fda4af', false);
+              }
             } else {
               // Caught a Benign UX Card -> Lose 1 Life!
               state.benignCaught += 1;
@@ -1042,7 +1457,7 @@
 
               sfx.playDamage();
               spawnParticles(c.x, c.y, '#34d399', 16);
-              spawnFloatingText(c.x, c.y - 18, 'FALSE POSITIVE! -1 ♥', '#6ee7b7');
+              spawnFloatingText(c.x, c.y - 18, 'FALSE POSITIVE! -1 ♥', '#6ee7b7', false);
             }
 
             state.cards.splice(i, 1);
@@ -1058,7 +1473,6 @@
           // Passed Bottom of Screen
           if (cardTop > viewH + 10) {
             if (c.isDark) {
-              // Missed a Dark Pattern -> Lose 1 Life!
               state.darkTotalSeen += 1;
               state.streak = 0;
               state.lives = Math.max(0, state.lives - 1);
@@ -1066,9 +1480,8 @@
               state.shakeIntensity = 7;
 
               sfx.playDamage();
-              spawnFloatingText(c.x, viewH - 36, 'MISSED TRAP! -1 ♥', '#fb7185');
+              spawnFloatingText(c.x, viewH - 36, 'MISSED TRAP! -1 ♥', '#fb7185', false);
             } else {
-              // Benign UX safely passed through
               sfx.playBenignPass();
             }
 
@@ -1084,7 +1497,7 @@
       }
 
       // =========================================================================
-      // 9. CANVAS RENDERING (BACKGROUND, CARDS, COMPUTER MOUSE ICON)
+      // 9. CANVAS RENDERING (BACKGROUND, CARDS, SPIKEY SEVERE CARDS, MOUSE ICON)
       // =========================================================================
       function drawRoundedRect(context, x, y, width, height, radius) {
         const r = Math.min(radius, width * 0.5, height * 0.5);
@@ -1101,8 +1514,72 @@
         context.closePath();
       }
 
+      // Draws a crisp serrated/spikey perimeter around high-severity 500-point cards
+      function drawSpikeyRectPath(context, left, top, width, height, spikeDepth = 6) {
+        const stepX = 14;
+        const stepY = 13;
+        const cols = Math.max(6, Math.round(width / stepX));
+        const rows = Math.max(3, Math.round(height / stepY));
+        const dx = width / cols;
+        const dy = height / rows;
+
+        context.beginPath();
+        context.moveTo(left, top);
+
+        // Top edge spikes
+        for (let i = 0; i < cols; i++) {
+          const midX = left + (i + 0.5) * dx;
+          const endX = left + (i + 1) * dx;
+          context.lineTo(midX, top - spikeDepth);
+          context.lineTo(endX, top);
+        }
+
+        // Right edge spikes
+        for (let j = 0; j < rows; j++) {
+          const midY = top + (j + 0.5) * dy;
+          const endY = top + (j + 1) * dy;
+          context.lineTo(left + width + spikeDepth, midY);
+          context.lineTo(left + width, endY);
+        }
+
+        // Bottom edge spikes
+        for (let i = cols - 1; i >= 0; i--) {
+          const midX = left + (i + 0.5) * dx;
+          const endX = left + i * dx;
+          context.lineTo(midX, top + height + spikeDepth);
+          context.lineTo(endX, top + height);
+        }
+
+        // Left edge spikes
+        for (let j = rows - 1; j >= 0; j--) {
+          const midY = top + (j + 0.5) * dy;
+          const endY = top + j * dy;
+          context.lineTo(left - spikeDepth, midY);
+          context.lineTo(left, endY);
+        }
+
+        context.closePath();
+      }
+
+      function wrapTextLines(context, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let current = '';
+
+        for (const word of words) {
+          const test = current ? `${current} ${word}` : word;
+          if (context.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
       function drawBackground() {
-        // Subtle cyber-grid backdrop
         ctx.fillStyle = '#070b14';
         ctx.fillRect(0, 0, viewW, viewH);
 
@@ -1126,7 +1603,7 @@
           ctx.stroke();
         }
 
-        // Bottom Defender Rail Line where the computer mouse glides
+        // Bottom Defender Rail Line
         const railY = state.mouse.y;
         const railGrad = ctx.createLinearGradient(0, railY, viewW, railY);
         railGrad.addColorStop(0, 'rgba(56, 189, 248, 0.04)');
@@ -1146,56 +1623,121 @@
       function drawFallingCard(card) {
         const left = card.x - card.w * 0.5;
         const top = card.y - card.h * 0.5;
+        const isCompact = viewW < 560;
 
         ctx.save();
-        // Drop shadow
-        ctx.shadowColor = card.isDark
-          ? 'rgba(244, 63, 94, 0.28)'
-          : 'rgba(16, 185, 129, 0.24)';
-        ctx.shadowBlur = 12;
-        ctx.shadowOffsetY = 4;
 
-        // Card Fill Gradient
-        const grad = ctx.createLinearGradient(left, top, left, top + card.h);
-        if (card.isDark) {
-          grad.addColorStop(0, '#3b0d1b');
-          grad.addColorStop(1, '#230711');
+        if (card.isDark && card.severe) {
+          // ===================================================================
+          // HIGH-SEVERITY (DFA PROPOSAL / BLACKLISTED): SPIKEY CRIMSON & 500 PTS
+          // ===================================================================
+          ctx.shadowColor = 'rgba(239, 68, 68, 0.55)';
+          ctx.shadowBlur = 18;
+          ctx.shadowOffsetY = 4;
+
+          const grad = ctx.createLinearGradient(left, top, left, top + card.h);
+          grad.addColorStop(0, '#7f1d1d');
+          grad.addColorStop(0.5, '#590d16');
+          grad.addColorStop(1, '#31060c');
+
+          drawSpikeyRectPath(ctx, left, top, card.w, card.h, 6.5);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = '#ff3b3b';
+          ctx.stroke();
+
+          // Top Accent Header Bar
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.38)';
+          drawRoundedRect(ctx, left + 6, top + 5, card.w - 12, 21, 6);
+          ctx.fill();
+
+          // Left Tag & Right "★ 500 PTS" Pill
+          ctx.font = `800 ${isCompact ? 10.5 : 11.5}px Inter, sans-serif`;
+          ctx.textBaseline = 'middle';
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#fecaca';
+          ctx.fillText(card.tag.toUpperCase(), left + 11, top + 15.5, card.w * 0.54);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#fde047';
+          ctx.fillText('★ 500 PTS', left + card.w - 11, top + 15.5, card.w * 0.42);
+
+          // Larger Bold Title (15px - 16px)
+          const titleFontSize = isCompact ? 14.5 : 16;
+          ctx.font = `900 ${titleFontSize}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffffff';
+
+          const lines = wrapTextLines(ctx, card.title, card.w - 18);
+          if (lines.length === 1) {
+            ctx.fillText(lines[0], card.x, top + card.h * 0.67, card.w - 16);
+          } else {
+            ctx.fillText(lines[0], card.x, top + card.h * 0.56, card.w - 16);
+            ctx.fillText(lines.slice(1).join(' '), card.x, top + card.h * 0.80, card.w - 16);
+          }
         } else {
-          grad.addColorStop(0, '#093426');
-          grad.addColorStop(1, '#051f17');
+          // ===================================================================
+          // STANDARD DARK PATTERN (CORAL RED) OR BENIGN UX (EMERALD GREEN)
+          // ===================================================================
+          ctx.shadowColor = card.isDark
+            ? 'rgba(244, 63, 94, 0.3)'
+            : 'rgba(16, 185, 129, 0.26)';
+          ctx.shadowBlur = 13;
+          ctx.shadowOffsetY = 4;
+
+          const grad = ctx.createLinearGradient(left, top, left, top + card.h);
+          if (card.isDark) {
+            grad.addColorStop(0, '#3b0d1b');
+            grad.addColorStop(1, '#230711');
+          } else {
+            grad.addColorStop(0, '#093426');
+            grad.addColorStop(1, '#051f17');
+          }
+
+          drawRoundedRect(ctx, left, top, card.w, card.h, 14);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = card.isDark ? '#fb7185' : '#34d399';
+          ctx.stroke();
+
+          // Top Accent Strip
+          ctx.fillStyle = card.isDark ? 'rgba(244, 63, 94, 0.24)' : 'rgba(16, 185, 129, 0.22)';
+          drawRoundedRect(ctx, left + 5, top + 5, card.w - 10, 21, 7);
+          ctx.fill();
+
+          // Larger Category Tag Text (11px - 12px)
+          ctx.font = `800 ${isCompact ? 11 : 12}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = card.isDark ? '#fda4af' : '#6ee7b7';
+          ctx.fillText(card.tag.toUpperCase(), card.x, top + 15.5, card.w - 16);
+
+          // Larger Card Title Text (14.5px - 16px)
+          const titleFontSize = isCompact ? 14.5 : 16;
+          ctx.font = `800 ${titleFontSize}px Inter, sans-serif`;
+          ctx.fillStyle = '#ffffff';
+
+          const lines = wrapTextLines(ctx, card.title, card.w - 18);
+          if (lines.length === 1) {
+            ctx.fillText(lines[0], card.x, top + card.h * 0.67, card.w - 16);
+          } else {
+            ctx.fillText(lines[0], card.x, top + card.h * 0.56, card.w - 16);
+            ctx.fillText(lines.slice(1).join(' '), card.x, top + card.h * 0.80, card.w - 16);
+          }
         }
-
-        drawRoundedRect(ctx, left, top, card.w, card.h, 14);
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        // Reset shadow before border & text
-        ctx.shadowColor = 'transparent';
-        ctx.shadowBlur = 0;
-        ctx.shadowOffsetY = 0;
-
-        // Border
-        ctx.lineWidth = 1.75;
-        ctx.strokeStyle = card.isDark ? '#fb7185' : '#34d399';
-        ctx.stroke();
-
-        // Top Accent Strip
-        ctx.fillStyle = card.isDark ? 'rgba(244, 63, 94, 0.22)' : 'rgba(16, 185, 129, 0.2)';
-        drawRoundedRect(ctx, left + 4, top + 4, card.w - 8, 17, 7);
-        ctx.fill();
-
-        // Category Tag Text
-        const isCompact = viewW < 520;
-        ctx.font = `800 ${isCompact ? 9 : 10}px Inter, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = card.isDark ? '#fda4af' : '#6ee7b7';
-        ctx.fillText(card.tag.toUpperCase(), card.x, top + 12.5, card.w - 14);
-
-        // Card Title Text
-        ctx.font = `700 ${isCompact ? 11.5 : 13}px Inter, sans-serif`;
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(card.title, card.x, top + card.h * 0.65, card.w - 14);
 
         ctx.restore();
       }
@@ -1206,7 +1748,7 @@
         const h = m.h;
         const halfW = w * 0.5;
         const halfH = h * 0.5;
-        const r = halfW; // Pill/stadium rounded top & bottom like a classic computer mouse
+        const r = halfW;
 
         ctx.save();
         ctx.translate(m.x, m.y);
@@ -1221,13 +1763,11 @@
         ctx.arc(0, 0, halfW * 1.75, 0, Math.PI * 2);
         ctx.fill();
 
-        // Subtle Catch-Zone Bracket Pill around the mouse
         ctx.strokeStyle = `rgba(56, 189, 248, ${0.28 + pulse * 0.18})`;
         ctx.lineWidth = 1.5;
         drawRoundedRect(ctx, -halfW - 9, -halfH - 5, w + 18, h + 10, r + 8);
         ctx.stroke();
 
-        // Apply slight movement tilt to the mouse body & cable
         ctx.rotate(m.tilt);
 
         // 2. Curved Mouse Cable extending downward to bottom edge
@@ -1260,12 +1800,11 @@
         ctx.fillStyle = bodyGrad;
         ctx.fill();
 
-        // Reset shadow for crisp internal details
         ctx.shadowColor = 'transparent';
         ctx.shadowBlur = 0;
         ctx.shadowOffsetY = 0;
 
-        // 4. Button Click Highlights (Left Click = Dark Pattern Catch, Right Click = Benign Hit)
+        // 4. Button Click Highlights
         const splitY = -halfH + h * 0.42;
 
         if (m.clickFlashLeft > 0) {
@@ -1296,13 +1835,11 @@
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2;
 
-        // Horizontal button seam
         ctx.beginPath();
         ctx.moveTo(-halfW + 1, splitY);
         ctx.lineTo(halfW - 1, splitY);
         ctx.stroke();
 
-        // Vertical button seam
         ctx.beginPath();
         ctx.moveTo(0, -halfH + 1);
         ctx.lineTo(0, splitY);
@@ -1320,7 +1857,7 @@
         ctx.strokeStyle = '#fda4af';
         ctx.stroke();
 
-        // 8. Subtle Palm Emblem Arc at Lower Back of Mouse
+        // 8. Subtle Palm Emblem Arc
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
         ctx.lineWidth = 1.75;
         ctx.beginPath();
@@ -1331,7 +1868,6 @@
       }
 
       function drawParticlesAndPopups() {
-        // Particles
         for (const p of state.particles) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, p.alpha);
@@ -1342,15 +1878,14 @@
           ctx.restore();
         }
 
-        // Floating Score / Alert Popups
         for (const ft of state.floatingTexts) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, ft.alpha);
-          ctx.font = '900 13px Inter, sans-serif';
+          ctx.font = ft.isLarge ? '900 18px Inter, sans-serif' : '900 15px Inter, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-          ctx.shadowBlur = 6;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+          ctx.shadowBlur = 7;
           ctx.fillStyle = ft.color;
           ctx.fillText(ft.text, ft.x, ft.y);
           ctx.restore();
@@ -1360,7 +1895,6 @@
       function render() {
         ctx.save();
 
-        // Screen shake on life loss
         if (state.shakeTimer > 0) {
           const sx = (Math.random() - 0.5) * state.shakeIntensity * 2;
           const sy = (Math.random() - 0.5) * state.shakeIntensity * 2;
@@ -1373,9 +1907,7 @@
           drawFallingCard(card);
         }
 
-        // Always render the computer mouse icon clearly at the bottom of the arena
         drawComputerMouseIcon();
-
         drawParticlesAndPopups();
 
         ctx.restore();
@@ -1464,7 +1996,6 @@
           }, 2500);
         };
 
-        // Fallback compatible with sandboxed iframes & all browsers
         const fallbackCopy = () => {
           const textarea = document.createElement('textarea');
           textarea.value = text;
@@ -1491,7 +2022,7 @@
         sfxToggleBtn.textContent = sfx.enabled ? '🔊 SFX ON' : '🔇 SFX OFF';
         if (sfx.enabled) {
           sfx.ensureContext();
-          sfx.playCatchDark(0);
+          sfx.playCatchDark(0, false);
         }
       });
 
@@ -1501,14 +2032,12 @@
 
       window.addEventListener('resize', resizeCanvas);
 
-      // Initialize on window load so container dimensions are settled
       window.addEventListener('load', () => {
         resizeCanvas();
         updateHUD();
         requestAnimationFrame(gameLoop);
       });
 
-      // Immediate initial sizing in case DOMContentLoaded/load already fired
       resizeCanvas();
       updateHUD();
     })();
